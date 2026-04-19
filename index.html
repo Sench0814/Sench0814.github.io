@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>唯庸 | AI Agent 布道者</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts - Inter for Apple-like typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'sans-serif'],
+                    },
+                    colors: {
+                        apple: {
+                            gray: '#f5f5f7',
+                            dark: '#1d1d1f',
+                            blue: '#0066cc',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #ffffff;
+            color: #1d1d1f;
+            -webkit-font-smoothing: antialiased;
+        }
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+        .section-padding {
+            padding-top: 5rem;
+            padding-bottom: 5rem;
+        }
+        .card-hover {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .card-hover:hover {
+            transform: scale(1.02);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body class="font-sans">
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 glass-nav border-b border-gray-100">
+        <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+            <a href="#" class="text-xl font-semibold tracking-tight">唯庸</a>
+            <div class="hidden md:flex space-x-8 text-sm font-medium text-gray-600">
+                <a href="#about" class="hover:text-black transition-colors">关于我</a>
+                <a href="#projects" class="hover:text-black transition-colors">作品</a>
+                <a href="#contact" class="hover:text-black transition-colors">联系方式</a>
+            </div>
+            <button id="mobile-menu-btn" class="md:hidden text-gray-600">
+                <i class="fas fa-bars text-xl"></i>
+            </button>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white px-6 py-4 border-t border-gray-100 space-y-4">
+            <a href="#about" class="block text-gray-600 hover:text-black">关于我</a>
+            <a href="#projects" class="block text-gray-600 hover:text-black">作品</a>
+            <a href="#contact" class="block text-gray-600 hover:text-black">联系方式</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="relative h-screen flex items-center justify-center overflow-hidden bg-white">
+        <div class="absolute inset-0 z-0">
+            <img src="https://picsum.photos/1920/1080?random=1" alt="Hero Background" class="w-full h-full object-cover opacity-10">
+        </div>
+        <div class="relative z-10 text-center px-6">
+            <h1 class="text-5xl md:text-7xl font-bold tracking-tight mb-6">
+                唯庸 <span class="text-gray-400">|</span> AI Agent 布道者
+            </h1>
+            <p class="text-xl md:text-2xl text-gray-500 max-w-2xl mx-auto leading-relaxed font-light">
+                产品经理 · 开源社区主理人 · 效率革命推动者
+            </p>
+            <div class="mt-12 flex justify-center space-x-6">
+                <a href="#about" class="bg-apple-dark text-white px-8 py-3 rounded-full font-medium hover:bg-black transition-all">
+                    了解更多
+                </a>
+                <a href="#contact" class="border border-apple-dark text-apple-dark px-8 py-3 rounded-full font-medium hover:bg-gray-50 transition-all">
+                    即刻联系
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- About Section -->
+    <section id="about" class="section-padding bg-apple-gray">
+        <div class="max-w-5xl mx-auto px-6">
+            <div class="grid md:grid-cols-2 gap-16 items-center">
+                <div>
+                    <h2 class="text-3xl md:text-4xl font-bold mb-8">关于我</h2>
+                    <div class="space-y-6 text-lg text-gray-600 leading-relaxed">
+                        <p>前字节跳动AI产品经理，致力于探索 AI Agent 的无限可能。</p>
+                        <ul class="space-y-4">
+                            <li class="flex items-start">
+                                <i class="fas fa-check-circle text-apple-blue mt-1.5 mr-3"></i>
+                                <span>AI企业转型培训讲师（4000+学员认证）</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check-circle text-apple-blue mt-1.5 mr-3"></i>
+                                <span>得到APP AI学习圈特聘讲师</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check-circle text-apple-blue mt-1.5 mr-3"></i>
+                                <span>企业AI转型咨询：已助力20+团队完成智能体工作流部署</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 gap-6">
+                    <div class="bg-white p-8 rounded-3xl shadow-sm border border-gray-100">
+                        <h3 class="text-xl font-bold mb-4 text-apple-blue">万人智能体计划</h3>
+                        <p class="text-gray-500 leading-relaxed">用 AI 解放 10000 人的生产力，让每个人都能拥有自己的数字员工。</p>
+                    </div>
+                    <div class="bg-white p-8 rounded-3xl shadow-sm border border-gray-100">
+                        <h3 class="text-xl font-bold mb-4 text-apple-blue">独立产品之路</h3>
+                        <p class="text-gray-500 leading-relaxed">使用 AI 不写一行代码，实现产品商业化，探索个体开发者的未来。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="section-padding bg-white">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">核心作品</h2>
+                <p class="text-gray-500">连接 AI 技术与实际应用，打造有温度的产品</p>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Project 1 -->
+                <a href="https://agent101.feishu.cn/wiki/KLarwIA1piLrBYk7bf2cBf3HnNe" target="_blank" class="group">
+                    <div class="bg-apple-gray rounded-3xl overflow-hidden card-hover h-full">
+                        <img src="https://picsum.photos/800/600?random=2" alt="Agent 101" class="w-full h-48 object-cover group-hover:opacity-90 transition-opacity">
+                        <div class="p-8">
+                            <h3 class="text-xl font-bold mb-3 group-hover:text-apple-blue transition-colors">Agent 101 智能体指北</h3>
+                            <p class="text-gray-500 text-sm leading-relaxed mb-6">最全面的 AI Agent 学习路径与实战指南。</p>
+                            <span class="text-apple-blue font-medium inline-flex items-center">
+                                查看详情 <i class="fas fa-arrow-right ml-2 text-xs"></i>
+                            </span>
+                        </div>
+                    </div>
+                </a>
+                <!-- Project 2 -->
+                <a href="https://agent101.cn/" target="_blank" class="group">
+                    <div class="bg-apple-gray rounded-3xl overflow-hidden card-hover h-full">
+                        <img src="https://picsum.photos/800/600?random=3" alt="AI 公开课" class="w-full h-48 object-cover group-hover:opacity-90 transition-opacity">
+                        <div class="p-8">
+                            <h3 class="text-xl font-bold mb-3 group-hover:text-apple-blue transition-colors">唯庸的AI公开课</h3>
+                            <p class="text-gray-500 text-sm leading-relaxed mb-6">深度剖析 AI 技术，帮助个人与企业实现提效增质。</p>
+                            <span class="text-apple-blue font-medium inline-flex items-center">
+                                开始学习 <i class="fas fa-arrow-right ml-2 text-xs"></i>
+                            </span>
+                        </div>
+                    </div>
+                </a>
+                <!-- Project 3 -->
+                <a href="https://yonote.net/" target="_blank" class="group">
+                    <div class="bg-apple-gray rounded-3xl overflow-hidden card-hover h-full">
+                        <img src="https://picsum.photos/800/600?random=4" alt="YoNote" class="w-full h-48 object-cover group-hover:opacity-90 transition-opacity">
+                        <div class="p-8">
+                            <h3 class="text-xl font-bold mb-3 group-hover:text-apple-blue transition-colors">YoNote 万物可视化Agent</h3>
+                            <p class="text-gray-500 text-sm leading-relaxed mb-6">将万物可视化的 AI 助手，重塑笔记与思维的连接方式。</p>
+                            <span class="text-apple-blue font-medium inline-flex items-center">
+                                立即体验 <i class="fas fa-arrow-right ml-2 text-xs"></i>
+                            </span>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section-padding bg-apple-dark text-white">
+        <div class="max-w-4xl mx-auto px-6 text-center">
+            <h2 class="text-3xl md:text-4xl font-bold mb-12">连接与合作</h2>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 mb-16">
+                <a href="https://okjk.co/GzVOHr" target="_blank" class="group flex flex-col items-center">
+                    <div class="w-16 h-16 bg-white/10 rounded-full flex items-center justify-center mb-4 group-hover:bg-white/20 transition-all">
+                        <i class="fas fa-rocket text-2xl"></i>
+                    </div>
+                    <span class="font-medium">即刻</span>
+                </a>
+                <a href="https://space.bilibili.com/3546742760934321" target="_blank" class="group flex flex-col items-center">
+                    <div class="w-16 h-16 bg-white/10 rounded-full flex items-center justify-center mb-4 group-hover:bg-white/20 transition-all">
+                        <i class="fab fa-bilibili text-2xl"></i>
+                    </div>
+                    <span class="font-medium">Bilibili</span>
+                </a>
+                <div class="group flex flex-col items-center">
+                    <div class="w-16 h-16 bg-white/10 rounded-full flex items-center justify-center mb-4 group-hover:bg-white/20 transition-all">
+                        <i class="fab fa-weixin text-2xl"></i>
+                    </div>
+                    <span class="font-medium">公众号</span>
+                    <p class="text-xs text-gray-400 mt-2">唯庸AI进化论</p>
+                </div>
+                <div class="group flex flex-col items-center">
+                    <div class="w-16 h-16 bg-white/10 rounded-full flex items-center justify-center mb-4 group-hover:bg-white/20 transition-all">
+                        <i class="fas fa-user-plus text-2xl"></i>
+                    </div>
+                    <span class="font-medium">微信</span>
+                    <p class="text-xs text-gray-400 mt-2">wangweiyong0219</p>
+                </div>
+            </div>
+            <div class="pt-12 border-t border-white/10 text-gray-400 text-sm">
+                <p>&copy; 2024 唯庸. All Rights Reserved.</p>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Mobile Menu Toggle
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+        
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+        });
+
+        // Close menu when link is clicked
+        const menuLinks = menu.querySelectorAll('a');
+        menuLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                menu.classList.add('hidden');
+            });
+        });
+
+        // Reveal animations on scroll
+        const reveal = () => {
+            const reveals = document.querySelectorAll('.section-padding');
+            reveals.forEach(element => {
+                const windowHeight = window.innerHeight;
+                const elementTop = element.getBoundingClientRect().top;
+                const elementVisible = 150;
+                if (elementTop < windowHeight - elementVisible) {
+                    element.classList.add('opacity-100');
+                }
+            });
+        }
+        window.addEventListener('scroll', reveal);
+    </script>
+</body>
+</html>
